@@ -2,17 +2,19 @@
    DESIGN SYSTEM & VARIABLES
    ========================================================================== */
 :root {
-    /* Color Palette */
-    --primary: #b24a3b;       /* Oslo City Hall Brick Red */
-    --primary-light: #f0d3cc; /* Soft Rose Terracotta Tint */
-    --primary-dark: #8a3124;  /* Deep Crimson Brick Red */
-    --accent-blush: #e09d58;  /* Cozy Cabin Fire Amber */
-    --accent-sage: #345e45;   /* Deep Norwegian Spruce Green */
-    --bg-light: #faf8f4;       /* Warm Creamy Ivory */
+    /* Color Palette - Sky Blue & Pastels */
+    --primary: #5b9bd5;       /* Soft Sky Blue */
+    --primary-light: #d6eaf8; /* Pastel Sky Tint */
+    --primary-dark: #3b78b0;  /* Deep Cornflower Sky Blue */
+    --accent-blush: #f2b5c8;  /* Pastel Rose Blush */
+    --accent-sage: #7eb8a3;   /* Pastel Sage Mint */
+    --rsvp-accent: #b87aa8;   /* Dusty Lavender Rose */
+    --rsvp-accent-dark: #965b87; /* Deep Plum Rose */
+    --bg-light: #f4f9fd;       /* Airy Cloud Ivory */
     --bg-card: #ffffff;        /* Pure white for depth */
-    --text-dark: #2e2a27;      /* Warm Charcoal */
-    --text-muted: #6b635c;     /* Muted Earthy Brown */
-    --border-color: #ede4d9;   /* Soft Birch Bark White */
+    --text-dark: #253447;      /* Deep Slate Navy */
+    --text-muted: #5f738a;     /* Soft Cool Slate */
+    --border-color: #dce9f5;   /* Pastel Ice Blue Border */
 
     /* Typography */
     --font-serif: 'Playfair Display', Georgia, serif;
@@ -20,8 +22,8 @@
 
     /* Transitions & Shadows */
     --transition-smooth: all 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
-    --shadow-premium: 0 16px 40px rgba(178, 74, 59, 0.06);
-    --shadow-hover: 0 24px 48px rgba(178, 74, 59, 0.12);
+    --shadow-premium: 0 10px 25px rgba(37, 52, 71, 0.05), 0 20px 45px rgba(91, 155, 213, 0.12);
+    --shadow-hover: 0 16px 32px rgba(37, 52, 71, 0.08), 0 28px 56px rgba(91, 155, 213, 0.2);
     
     /* Layout Constants */
     --header-height: 80px;
@@ -130,16 +132,16 @@ h1, h2, h3, h4 {
     left: 0;
     width: 100%;
     height: var(--header-height);
-    background-color: rgba(253, 251, 247, 0.8);
+    background-color: rgba(244, 249, 253, 0.85);
     backdrop-filter: blur(12px);
-    border-bottom: 1px solid rgba(194, 153, 112, 0.1);
+    border-bottom: 1px solid rgba(91, 155, 213, 0.14);
     z-index: 1000;
     transition: var(--transition-smooth);
 }
 
 .main-header.scrolled {
     height: 70px;
-    background-color: rgba(253, 251, 247, 0.95);
+    background-color: rgba(244, 249, 253, 0.96);
     box-shadow: 0 5px 20px rgba(0, 0, 0, 0.02);
 }
 
@@ -197,17 +199,20 @@ h1, h2, h3, h4 {
 }
 
 .nav-btn {
-    background-color: var(--primary);
-    color: var(--bg-light);
+    background: linear-gradient(135deg, #c283b0 0%, #9f6aa8 100%);
+    color: #ffffff;
     padding: 0.75rem 1.75rem;
     border-radius: 4px;
     transition: var(--transition-smooth);
-    border: 1px solid var(--primary);
+    border: 1px solid var(--rsvp-accent);
+    box-shadow: 0 4px 14px rgba(159, 106, 168, 0.28);
 }
 
 .nav-btn:hover {
-    background-color: transparent;
-    color: var(--primary);
+    background: transparent;
+    color: var(--rsvp-accent-dark);
+    border-color: var(--rsvp-accent-dark);
+    box-shadow: none;
 }
 
 /* Mobile Toggle Menu */
@@ -258,7 +263,7 @@ h1, h2, h3, h4 {
     align-items: center;
     justify-content: center;
     text-align: center;
-    background: linear-gradient(135deg, #1d2520 0%, #2b1d1a 100%); /* Elegant dark pine & brick charcoal blend */
+    background: linear-gradient(135deg, #3b6994 0%, #5c92c4 52%, #8cbce5 100%); /* Layered pastel sky blue gradient */
     color: #ffffff;
 }
 
@@ -268,7 +273,7 @@ h1, h2, h3, h4 {
     left: 0;
     width: 100%;
     height: 100%;
-    background: radial-gradient(circle, rgba(44, 41, 37, 0.45) 0%, rgba(44, 41, 37, 0.65) 100%);
+    background: radial-gradient(circle, rgba(37, 52, 71, 0.22) 0%, rgba(37, 52, 71, 0.42) 100%);
     z-index: 1;
 }
 
@@ -463,7 +468,7 @@ h1, h2, h3, h4 {
    ========================================================================== */
 .details-section {
     padding: 8rem 0;
-    background-color: var(--bg-light);
+    background: linear-gradient(180deg, #eef5fc 0%, #f4f9fd 100%);
     position: relative;
 }
 
@@ -474,12 +479,12 @@ h1, h2, h3, h4 {
 }
 
 .details-card {
-    background-color: var(--bg-card);
+    background: linear-gradient(180deg, #ffffff 0%, #f9fcff 100%);
     border: 1px solid var(--border-color);
     padding: 4rem 2.5rem;
     border-radius: 8px;
     text-align: center;
-    box-shadow: var(--shadow-premium);
+    box-shadow: var(--shadow-premium), inset 0 1px 0 rgba(255, 255, 255, 0.9);
     transition: var(--transition-smooth);
     opacity: 0;
     transform: translateY(40px);
@@ -698,7 +703,7 @@ h1, h2, h3, h4 {
     text-transform: uppercase;
     padding: 0.6rem 1.6rem;
     border-radius: 30px;
-    box-shadow: 0 4px 15px rgba(178, 74, 59, 0.2);
+    box-shadow: 0 4px 15px rgba(91, 155, 213, 0.22);
 }
 
 /* ==========================================================================
@@ -706,7 +711,7 @@ h1, h2, h3, h4 {
    ========================================================================== */
 .rsvp-section {
     padding: 8rem 0;
-    background-color: var(--bg-light);
+    background: linear-gradient(180deg, #f4f9fd 0%, #eaf3fb 100%);
 }
 
 .rsvp-wrapper {
@@ -775,7 +780,7 @@ h1, h2, h3, h4 {
     font-family: var(--font-sans);
     padding: 1rem 1.25rem;
     border: 1px solid var(--border-color);
-    background-color: #faf9f6;
+    background-color: #f7fbff;
     border-radius: 4px;
     font-size: 1rem;
     color: var(--text-dark);
@@ -785,14 +790,14 @@ h1, h2, h3, h4 {
 
 .form-group input[type="text"]::placeholder,
 .form-group input[type="email"]::placeholder {
-    color: #b0aba4;
+    color: #9aaec2;
 }
 
 .form-group input[type="text"]:focus,
 .form-group input[type="email"]:focus {
     border-color: var(--primary);
     background-color: #ffffff;
-    box-shadow: 0 0 0 4px rgba(194, 153, 112, 0.1);
+    box-shadow: 0 0 0 4px rgba(91, 155, 213, 0.14);
 }
 
 /* Custom Radio Buttons */
@@ -827,7 +832,7 @@ h1, h2, h3, h4 {
     transform: translateY(-50%);
     height: 20px;
     width: 20px;
-    background-color: #faf9f6;
+    background-color: #f7fbff;
     border: 1px solid var(--border-color);
     border-radius: 50%;
     transition: var(--transition-smooth);
@@ -859,7 +864,7 @@ h1, h2, h3, h4 {
 }
 
 .radio-label input:checked ~ .custom-radio {
-    box-shadow: 0 0 0 4px rgba(194, 153, 112, 0.15);
+    box-shadow: 0 0 0 4px rgba(91, 155, 213, 0.18);
 }
 
 /* Custom Checkboxes for Multi-Event Selection */
@@ -895,7 +900,7 @@ h1, h2, h3, h4 {
     left: 0;
     height: 20px;
     width: 20px;
-    background-color: #faf9f6;
+    background-color: #f7fbff;
     border: 1px solid var(--border-color);
     border-radius: 4px;
     transition: var(--transition-smooth);
@@ -908,7 +913,7 @@ h1, h2, h3, h4 {
 .checkbox-label input:checked ~ .custom-checkbox {
     background-color: var(--primary);
     border-color: var(--primary);
-    box-shadow: 0 0 0 4px rgba(178, 74, 59, 0.15);
+    box-shadow: 0 0 0 4px rgba(91, 155, 213, 0.18);
 }
 
 .custom-checkbox::after {
@@ -969,16 +974,16 @@ h1, h2, h3, h4 {
 }
 
 .btn-submit {
-    background-color: var(--primary);
+    background: linear-gradient(135deg, #c283b0 0%, #9f6aa8 100%);
     color: #ffffff;
     width: 100%;
-    box-shadow: 0 10px 20px rgba(194, 153, 112, 0.15);
+    box-shadow: 0 10px 24px rgba(159, 106, 168, 0.28);
 }
 
 .btn-submit:hover {
-    background-color: var(--primary-dark);
+    background: linear-gradient(135deg, #ad6e9b 0%, #895592 100%);
     transform: translateY(-2px);
-    box-shadow: 0 15px 25px rgba(194, 153, 112, 0.25);
+    box-shadow: 0 16px 30px rgba(159, 106, 168, 0.36);
 }
 
 .btn-submit:active {
